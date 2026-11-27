@@ -1,0 +1,189 @@
+@font-face {
+  font-family: "Crimson Pro";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/crimson-pro-regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Crimson Pro";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/crimson-pro-italic.ttf") format("truetype");
+}
+
+:root {
+  color-scheme: light;
+  --paper: #f8f5ef;
+  --ink: #302e29;
+  --muted: #696357;
+  --underline: #9c9587;
+  --accent: #745031;
+  --selection: #e6dcc9;
+  background: var(--paper);
+  background-image: url("paper-texture.svg");
+  color: var(--ink);
+  font-family: "Crimson Pro", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, "URW Palladio L", P052, serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.7;
+}
+
+main {
+  width: min(100% - 3rem, 38rem);
+  margin-inline: auto;
+  padding-block: clamp(3rem, 8vw, 6rem) 3rem;
+}
+
+.monogram {
+  display: block;
+  margin: 0 0 2.75rem -0.75rem;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: inherit;
+  font-weight: 400;
+}
+
+p {
+  margin: 0 0 1.4rem;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+  border-radius: 1px;
+}
+
+.footnote-reference {
+  margin-left: 0.08em;
+  text-decoration: none;
+}
+
+sup {
+  font-size: 0.65em;
+  line-height: 0;
+}
+
+.invitation {
+  margin-bottom: 2rem;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: -0.08em;
+}
+
+.social-icon {
+  display: block;
+  width: 0.8em;
+  height: 0.8em;
+}
+
+.signature p {
+  margin: 0;
+}
+
+.signature .name {
+  margin-top: 0.45rem;
+  font-size: 1.5rem;
+  font-style: italic;
+}
+
+.footnote {
+  margin-top: 3.5rem;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.footnote figure {
+  margin: 0;
+  scroll-margin-block: 2rem;
+}
+
+.footnote blockquote {
+  margin: 0;
+}
+
+.footnote blockquote p {
+  padding-left: 1rem;
+  text-indent: -1rem;
+  margin-bottom: 0.75rem;
+}
+
+.footnote figcaption {
+  padding-left: 1rem;
+}
+
+.footnote-number {
+  margin-right: 0.35em;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--selection);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    background-blend-mode: soft-light;
+    --paper: #211f1c;
+    --ink: #e9e3d8;
+    --muted: #b6ad9d;
+    --underline: #8f8575;
+    --accent: #dbba8f;
+    --selection: #554733;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 1.125rem;
+  }
+
+  .monogram {
+    margin-bottom: 2rem;
+  }
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    background-image: none;
+    --paper: white;
+    --ink: black;
+    --muted: #696357;
+  }
+
+  main {
+    padding-block: 0;
+  }
+}
